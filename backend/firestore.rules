@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Forum diskusi kelas (F16).
+// Dokumen classes/{classId}/members/{uid} dibuat dan dihapus oleh backend Laravel (FirestoreSync),
+// klien tidak boleh menulisnya. Hanya anggota kelas yang dapat membaca dan menulis pesan.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function memberPath(classId) {
+      return /databases/$(database)/documents/classes/$(classId)/members/$(request.auth.uid);
+    }
+
+    function isMember(classId) {
+      return request.auth != null && exists(memberPath(classId));
+    }
+
+    match /classes/{classId}/members/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /classes/{classId}/messages/{messageId} {
+      allow read: if isMember(classId);
+
+      allow create: if isMember(classId)
+        && request.resource.data.keys().hasOnly(['senderId', 'senderName', 'senderRole', 'text', 'createdAt'])
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.senderRole == get(memberPath(classId)).data.role
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+
+      // Pengirim boleh menghapus pesannya sendiri, tutor kelas boleh memoderasi
+      allow delete: if isMember(classId)
+        && (resource.data.senderId == request.auth.uid || get(memberPath(classId)).data.role == 'tutor');
+    }
+  }
+}
