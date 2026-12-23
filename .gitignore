@@ -1,0 +1,18 @@
+# Rahasia dan konfigurasi lokal, jangan pernah di-commit
+.env
+.env.*
+!.env.example
+!.env.additions
+**/firebase-service-account*.json
+**/serviceAccount*.json
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Skrip pembuat riwayat commit (sekali pakai)
+/make_history.sh
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
