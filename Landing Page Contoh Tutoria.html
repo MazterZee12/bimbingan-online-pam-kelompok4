@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tutoria — Aplikasi Manajemen Bimbingan Online</title>
+<meta name="description" content="Tutoria membantu siswa, tutor, dan admin mengelola kelas, jadwal sesi, tugas, pengumuman, dan pembayaran bimbingan online dalam satu aplikasi." />
+<style>
+  :root{
+    --bg:#ffffff;
+    --surface:#f7f8f7;
+    --ink:#171a18;
+    --muted:#5d6660;
+    --line:#e3e7e3;
+    --brand:#0e6b4f;
+    --brand-hover:#0a553e;
+    --on-brand:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111413;
+      --surface:#191d1b;
+      --ink:#eceeed;
+      --muted:#9aa39d;
+      --line:#262b28;
+      --brand:#3cb48c;
+      --brand-hover:#55c69f;
+      --on-brand:#0b1512;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{width:min(1040px,100% - 48px);margin-inline:auto}
+  button{font:inherit;cursor:pointer}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;padding:14px 0;flex-wrap:wrap}
+  .logo{
+    text-decoration:none;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;
+    display:inline-flex;align-items:center;gap:9px;min-height:40px;
+  }
+  .logo::before{
+    content:"";width:10px;height:10px;border-radius:3px;background:var(--brand);flex:none;
+  }
+  .nav-links{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{
+    text-decoration:none;font-size:.95rem;color:var(--muted);
+    min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:10px 20px;border-radius:8px;
+    border:1px solid transparent;font-weight:600;font-size:.95rem;
+    text-decoration:none;transition:background .15s ease,border-color .15s ease;
+  }
+  .btn-primary{background:var(--brand);color:var(--on-brand)}
+  .btn-primary:hover{background:var(--brand-hover)}
+  .btn-outline{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-outline:hover{border-color:var(--muted)}
+  .nav .btn{min-height:40px;padding:8px 16px}
+
+  /* Hero */
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;
+    align-items:center;padding:72px 0 80px;
+  }
+  .kicker{font-size:.9rem;color:var(--brand);font-weight:600;margin:0 0 14px}
+  h1{
+    font-size:clamp(2.1rem,4.6vw,3.2rem);line-height:1.12;
+    letter-spacing:-.025em;font-weight:700;margin:0 0 18px;
+  }
+  .lead{font-size:1.1rem;color:var(--muted);max-width:32rem;margin:0 0 30px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{font-size:.9rem;color:var(--muted);margin:18px 0 0}
+
+  .role-switch{margin-top:44px}
+  .role-switch p{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+  .tabs{display:flex;gap:22px;border-bottom:1px solid var(--line)}
+  .tabs button{
+    border:0;background:transparent;color:var(--muted);font-weight:600;
+    font-size:.95rem;padding:10px 2px;min-height:44px;
+    border-bottom:2px solid transparent;margin-bottom:-1px;
+    transition:color .15s ease,border-color .15s ease;
+  }
+  .tabs button:hover{color:var(--ink)}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+
+  /* Phone preview: flat, no decoration */
+  .phone-zone{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .phone{
+    width:min(320px,100%);background:var(--bg);
+    border:1px solid var(--line);border-radius:28px;padding:10px;
+  }
+  .screen{
+    background:var(--surface);border-radius:20px;
+    padding:22px 18px 18px;min-height:480px;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .screen-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .screen-head .hi{font-size:.8rem;color:var(--muted)}
+  .screen-head .name{font-weight:700;font-size:1.05rem;line-height:1.35}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;flex:none;
+    background:var(--brand);color:var(--on-brand);
+    display:grid;place-items:center;font-weight:700;font-size:.95rem;
+  }
+  .stat-row{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-block:1px solid var(--line);padding:14px 0;
+  }
+  .stat{text-align:center}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font-size:1.2rem;line-height:1.25}
+  .stat span{font-size:.72rem;color:var(--muted)}
+  .block h4{margin:0 0 4px;font-size:.85rem;font-weight:700}
+  .block .row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:10px 0;border-top:1px solid var(--line);font-size:.88rem;
+  }
+  .block .row small{display:block;color:var(--muted);font-size:.78rem}
+  .status{font-size:.78rem;font-weight:600;color:var(--brand);white-space:nowrap}
+  .status.warn{color:#b07d10}
+  @media (prefers-color-scheme: dark){ .status.warn{color:#e0b34e} }
+  .tabbar{
+    margin-top:auto;display:flex;justify-content:space-around;
+    border-top:1px solid var(--line);padding-top:12px;
+    font-size:.75rem;color:var(--muted);
+  }
+  .tabbar .on{color:var(--ink);font-weight:700}
+  .phone-caption{font-size:.85rem;color:var(--muted);margin:0;text-align:center}
+
+  /* Sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:40rem;margin-bottom:40px}
+  .sec-head h2{
+    font-size:clamp(1.55rem,3.2vw,2.05rem);letter-spacing:-.02em;
+    line-height:1.2;font-weight:700;margin:0 0 10px;
+  }
+  .sec-head p{color:var(--muted);margin:0;font-size:1.02rem}
+
+  /* Schedule */
+  .sched-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:56px}
+  .sched-grid h3{font-size:1.2rem;margin:0 0 10px;letter-spacing:-.01em}
+  .sched-grid p{color:var(--muted);margin:0}
+  .sched{list-style:none;margin:0;padding:0}
+  .sched li{
+    display:flex;gap:20px;align-items:baseline;
+    padding:14px 0;border-top:1px solid var(--line);font-size:.95rem;
+  }
+  .sched li:last-child{border-bottom:1px solid var(--line)}
+  .sched time{font-weight:700;font-variant-numeric:tabular-nums;flex:none;width:3.2rem}
+  .sched small{display:block;color:var(--muted);font-size:.85rem}
+
+  /* Features: plain list, no cards */
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .feat{padding:24px 0;border-top:1px solid var(--line)}
+  .feat h3{margin:0 0 6px;font-size:1.02rem}
+  .feat p{margin:0;color:var(--muted);font-size:.95rem;max-width:26rem}
+
+  /* Subjects */
+  .subjects{font-size:1.05rem;line-height:2;margin:0;max-width:44rem}
+  .subjects span{white-space:nowrap}
+  .subjects i{font-style:normal;color:var(--muted);margin:0 .45em}
+
+  /* FAQ */
+  .faq{max-width:44rem}
+  details{border-top:1px solid var(--line)}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer;font-weight:600;padding:18px 0;min-height:56px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    list-style:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--muted);font-weight:400;font-size:1.25rem;line-height:1;flex:none}
+  details[open ] summary::after{content:"–"}
+  details .answer{padding:0 0 20px;color:var(--muted);margin:0;max-width:40rem}
+
+  /* CTA */
+  .cta{padding:64px 0;border-top:1px solid var(--line)}
+  .cta h2{
+    font-size:clamp(1.7rem,3.6vw,2.3rem);letter-spacing:-.02em;
+    line-height:1.2;font-weight:700;margin:0 0 12px;
+  }
+  .cta p{color:var(--muted);max-width:32rem;margin:0 0 26px;font-size:1.02rem}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .foot strong{color:var(--ink)}
+  .foot nav{display:flex;gap:24px;flex-wrap:wrap}
+  .foot nav a{text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  .foot nav a:hover{color:var(--ink)}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:44px;padding:48px 0 60px}
+    .sched-grid{grid-template-columns:1fr;gap:28px}
+  }
+  @media (max-width:600px){
+    .wrap{width:calc(100% - 40px)}
+    .nav{gap:14px}
+    .nav-links{display:none}
+    .nav .btn{margin-left:auto}
+    section{padding:52px 0}
+    .feat-grid{grid-template-columns:1fr}
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .tabs{gap:18px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#atas" aria-label="Tutoria, kembali ke atas">Tutoria</a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#mata-pelajaran">Mata Pelajaran</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="#mulai">Mulai Belajar</a>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Aplikasi Manajemen Bimbingan Online</p>
+      <h1>Bimbingan online yang rapi, dari jadwal sampai pembayaran.</h1>
+      <p class="lead">Tutoria menyatukan kelas, jadwal sesi, tugas, pengumuman, dan pembayaran dalam satu aplikasi — jadi siswa fokus belajar, tutor fokus mengajar, dan admin tidak lagi mengejar catatan yang tercecer.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#mulai">Mulai Belajar</a>
+        <a class="btn btn-outline" href="#fitur">Lihat Fiturnya</a>
+      </div>
+      <p class="hero-note">Masuk dengan email atau akun Google.</p>
+
+      <div class="role-switch">
+        <p id="role-label">Lihat tampilan untuk:</p>
+        <div class="tabs" role="tablist" aria-labelledby="role-label">
+          <button type="button" role="tab" aria-selected="true" data-role="siswa">Siswa</button>
+          <button type="button" role="tab" aria-selected="false" data-role="tutor">Tutor</button>
+          <button type="button" role="tab" aria-selected="false" data-role="admin">Admin</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-zone">
+      <div class="phone" aria-label="Contoh tampilan dashboard Tutoria">
+        <div class="screen" id="screen"></div>
+      </div>
+      <p class="phone-caption" id="phone-caption">Contoh tampilan dashboard Siswa</p>
+    </div>
+  </div>
+
+  <section id="fitur">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Semua kebutuhan bimbel, satu tempat</h2>
+        <p>Tidak ada lagi jadwal di grup chat, tugas di kertas, dan pembayaran di spreadsheet terpisah. Semua tercatat dan bisa dicek kapan saja.</p>
+      </div>
+
+      <div class="sched-grid">
+        <div>
+          <h3>Jadwal sesi yang selalu jelas</h3>
+          <p>Setiap kelas punya jadwal tetap dan sesi berikutnya yang terlihat sejak membuka aplikasi. Siswa tahu kapan harus siap, tutor tahu kelas mana yang diajar hari ini — tanpa bertanya-tanya di grup.</p>
+        </div>
+        <ul class="sched">
+          <li><time>16.00</time><div>Matematika — Aljabar<small>Kelas 10 A · bersama Bu Ratna</small></div></li>
+          <li><time>18.30</time><div>Bahasa Inggris — Reading<small>Kelas 11 B · bersama Pak Dimas</small></div></li>
+          <li><time>20.00</time><div>Fisika — Dinamika<small>Kelas 12 A · bersama Bu Sari</small></div></li>
+        </ul>
+      </div>
+
+      <div class="feat-grid">
+        <article class="feat">
+          <h3>Kelas &amp; materi</h3>
+          <p>Siswa bergabung ke kelas sesuai tingkatnya dan mengakses materi yang dibagikan tutor, kapan pun dibutuhkan.</p>
+        </article>
+        <article class="feat">
+          <h3>Tugas &amp; tenggat</h3>
+          <p>Tutor memberi tugas dengan batas waktu yang jelas. Siswa melihat tugas mendatang langsung di dashboard, tidak ada yang terlewat.</p>
+        </article>
+        <article class="feat">
+          <h3>Pengumuman</h3>
+          <p>Info perubahan jadwal, libur, atau tryout sampai ke semua siswa dan tutor lewat pengumuman resmi, bukan kabar berantai.</p>
+        </article>
+        <article class="feat">
+          <h3>Pembayaran tercatat</h3>
+          <p>Status pembayaran tiap siswa terlihat transparan — lunas, menunggu verifikasi, atau belum bayar — lengkap dengan riwayatnya.</p>
+        </article>
+        <article class="feat">
+          <h3>Forum diskusi kelas</h3>
+          <p>Siswa bertanya dan berdiskusi dengan tutor serta teman sekelas di forum, tanpa menunggu sesi berikutnya dimulai.</p>
+        </article>
+        <article class="feat">
+          <h3>Notifikasi &amp; mode offline</h3>
+          <p>Pengingat sesi dan tugas baru dikirim sebagai notifikasi. Materi yang sudah diunduh tetap bisa dibuka saat koneksi sedang buruk.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="mata-pelajaran">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Kelas untuk berbagai mata pelajaran</h2>
+        <p>Contoh mata pelajaran yang bisa dikelola di Tutoria, dari jenjang SMP sampai persiapan masuk perguruan tinggi.</p>
+      </div>
+      <p class="subjects">
+        <span>Matematika</span><i>·</i><span>Fisika</span><i>·</i><span>Kimia</span><i>·</i><span>Biologi</span><i>·</i><span>Bahasa Inggris</span><i>·</i><span>Bahasa Indonesia</span><i>·</i><span>Pemrograman</span><i>·</i><span>Persiapan UTBK</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Sering ditanyakan</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Siapa saja yang bisa memakai Tutoria?</summary>
+          <p class="answer">Tutoria punya tiga peran: Siswa yang mengikuti kelas, Tutor yang mengajar dan memberi tugas, serta Admin yang mengelola kelas, pengguna, dan verifikasi pembayaran. Setiap peran melihat dashboard yang sesuai dengan kebutuhannya.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara masuk ke aplikasi?</summary>
+          <p class="answer">Bisa dengan email dan kata sandi, atau langsung memakai akun Google. Pengguna baru yang masuk lewat Google otomatis dibuatkan akun Siswa.</p>
+        </details>
+        <details>
+          <summary>Apakah bisa dipakai saat internet lemah?</summary>
+          <p class="answer">Bisa. Materi yang sudah pernah dibuka tersimpan di perangkat dan tetap dapat diakses dalam mode offline, jadi belajar tidak harus berhenti saat koneksi bermasalah.</p>
+        </details>
+        <details>
+          <summary>Bagaimana pembayaran dicatat?</summary>
+          <p class="answer">Setiap pembayaran tercatat dengan statusnya — menunggu verifikasi, lunas, atau ditolak — sehingga siswa dan admin melihat catatan yang sama tanpa perlu saling mengirim bukti berulang kali.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta" id="mulai">
+    <div class="wrap">
+      <h2>Siap belajar lebih teratur?</h2>
+      <p>Buat akun Tutoria dan rasakan bimbingan online yang jadwal, tugas, dan pembayarannya selalu jelas.</p>
+      <a class="btn btn-primary" href="#atas">Mulai Belajar Sekarang</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>Tutoria</strong> — Aplikasi Manajemen Bimbingan Online</div>
+    <nav aria-label="Navigasi kaki halaman">
+      <a href="#fitur">Fitur</a>
+      <a href="#mata-pelajaran">Mata Pelajaran</a>
+      <a href="#faq">FAQ</a>
+      <a href="#atas">Ke Atas</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  function row(title, sub, status, warn){
+    return '<div class="row"><div>' + title + '<small>' + sub + '</small></div>' +
+           '<span class="status' + (warn ? ' warn' : '') + '">' + status + '</span></div>';
+  }
+  function screen(o){
+    return '' +
+      '<div class="screen-head"><div><div class="hi">' + o.hi + '</div>' +
+      '<div class="name">' + o.name + '</div></div>' +
+      '<div class="avatar" aria-hidden="true">' + o.initial + '</div></div>' +
+      '<div class="stat-row">' + o.stats.map(function(s){
+        return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>';
+      }).join('') + '</div>' +
+      o.blocks.map(function(b){
+        return '<div class="block"><h4>' + b.title + '</h4>' +
+          b.rows.map(function(r){ return row(r[0], r[1], r[2], r[3]); }).join('') + '</div>';
+      }).join('') +
+      '<div class="tabbar"><span class="on">Beranda</span><span>Kelas</span><span>Jadwal</span><span>Lainnya</span></div>';
+  }
+
+  var ROLES = {
+    siswa: {
+      caption: 'Contoh tampilan dashboard Siswa',
+      html: screen({
+        hi: 'Selamat siang,', name: 'Siswa Tutoria', initial: 'S',
+        stats: [['2','Kelas diikuti'],['3','Tugas aktif'],['1','Sesi hari ini']],
+        blocks: [
+          { title:'Sesi berikutnya', rows:[
+            ['Matematika — Aljabar','Hari ini · 16.00 WIB','Segera',true],
+            ['Bahasa Inggris — Reading','Besok · 18.30 WIB','Terjadwal',false]
+          ]},
+          { title:'Tugas mendatang', rows:[
+            ['Latihan soal bab 4','Matematika · tenggat Jumat','Belum dikerjakan',true]
+          ]}
+        ]
+      })
+    },
+    tutor: {
+      caption: 'Contoh tampilan dashboard Tutor',
+      html: screen({
+        hi: 'Selamat siang,', name: 'Tutor Tutoria', initial: 'T',
+        stats: [['4','Kelas diajar'],['58','Siswa binaan'],['2','Sesi hari ini']],
+        blocks: [
+          { title:'Mengajar hari ini', rows:[
+            ['Matematika — Kelas 10 A','16.00 WIB · 15 siswa','Segera',true],
+            ['Fisika — Kelas 12 A','20.00 WIB · 12 siswa','Terjadwal',false]
+          ]},
+          { title:'Perlu diperiksa', rows:[
+            ['Kuis bab 3','Kelas 10 A · 13 pengumpulan','Menunggu',true]
+          ]}
+        ]
+      })
+    },
+    admin: {
+      caption: 'Contoh tampilan dashboard Admin',
+      html: screen({
+        hi: 'Selamat siang,', name: 'Admin Bimbel', initial: 'A',
+        stats: [['120','Siswa'],['14','Tutor'],['9','Kelas aktif']],
+        blocks: [
+          { title:'Menunggu verifikasi', rows:[
+            ['Pembayaran SPP — Kelas 10 A','3 siswa menunggu','Periksa',true],
+            ['Pendaftaran tutor baru','1 akun menunggu','Periksa',true]
+          ]},
+          { title:'Ringkasan hari ini', rows:[
+            ['Sesi berjalan','6 dari 8 sesi selesai','Berlangsung',false]
+          ]}
+        ]
+      })
+    }
+  };
+
+  var screenEl = document.getElementById('screen');
+  var captionEl = document.getElementById('phone-caption');
+  var tabs = document.querySelectorAll('.tabs button');
+
+  function showRole(role){
+    screenEl.innerHTML = ROLES[role].html;
+    captionEl.textContent = ROLES[role].caption;
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.role === role ? 'true' : 'false'); });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ showRole(t.dataset.role); });
+  });
+  showRole('siswa');
+</script>
+</body>
+</html>
