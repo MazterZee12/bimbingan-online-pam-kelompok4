@@ -89,7 +89,7 @@ class MorePage extends StatelessWidget {
           const SizedBox(height: 16),
           AppButton(label: 'Keluar', icon: Icons.logout_rounded, kind: AppButtonKind.secondary, onPressed: () => _logout(context)),
           const SizedBox(height: 12),
-          const Center(child: Text('Bimbingan Online 1.0.0', style: AppText.caption)),
+          const Center(child: Text('Tutoria 1.0.0', style: AppText.caption)),
         ],
       ),
     );

@@ -1,6 +1,6 @@
-{
-    "name": "bimbingan_online",
-    "short_name": "bimbingan_online",
+﻿{
+    "name": "Tutoria",
+    "short_name": "Tutoria",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
@@ -33,3 +33,4 @@
         }
     ]
 }
+

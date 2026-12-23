@@ -61,7 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: const Icon(Icons.school_rounded, size: 28, color: Colors.white),
                   ),
                   const SizedBox(height: 20),
-                  Text('Bimbingan Online', style: AppText.heading.copyWith(color: Colors.white)),
+                  Text('Tutoria', style: AppText.heading.copyWith(color: Colors.white)),
                   const SizedBox(height: 6),
                   Text(
                     'Kelola kelas, materi, tugas, dan nilai bimbingan belajar dalam satu aplikasi.',

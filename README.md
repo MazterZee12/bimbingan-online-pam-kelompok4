@@ -1,4 +1,4 @@
-# Bimbingan Online
+# Tutoria — Aplikasi Manajemen Bimbingan Online
 
 Aplikasi manajemen bimbingan belajar online untuk tiga peran (admin, tutor, siswa). Tugas Besar Pengembangan Aplikasi Mobile (PAM), Institut Teknologi Del, Kelompok 4, Studi Kasus IV.
 

@@ -1,4 +1,4 @@
-# Backend Bimbingan Online (Laravel REST API)
+# Backend Tutoria (Laravel REST API)
 
 Tugas Besar PAM, Kelompok 4, Studi Kasus IV: Aplikasi Manajemen Bimbingan Online.
 

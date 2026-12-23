@@ -110,7 +110,7 @@ class _BimbinganAppState extends State<BimbinganApp> {
         ChangeNotifierProvider<OfflineProvider>.value(value: _offline),
       ],
       child: MaterialApp(
-        title: 'Bimbingan Online',
+        title: 'Tutoria',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         navigatorKey: AppNavigator.key,

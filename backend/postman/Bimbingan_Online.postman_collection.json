@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Bimbingan Online API (Tugas Besar PAM Kelompok 4)",
+    "name": "Tutoria API (Tugas Besar PAM Kelompok 4)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Jalankan folder berurutan dari atas ke bawah. Isi variabel firebaseApiKey (Web API Key di Firebase Project Settings). Akun contoh dibuat di Firebase Authentication dengan password yang sama."
   },

@@ -19,7 +19,7 @@ class SplashScreen extends StatelessWidget {
               child: const Icon(Icons.school_rounded, size: 44, color: Colors.white),
             ),
             const SizedBox(height: 18),
-            Text('Bimbingan Online', style: AppText.title.copyWith(color: Colors.white)),
+            Text('Tutoria', style: AppText.title.copyWith(color: Colors.white)),
             const SizedBox(height: 4),
             Text('Belajar lebih terarah', style: AppText.caption.copyWith(color: AppColors.onNavyMuted)),
             const SizedBox(height: 28),
