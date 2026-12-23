@@ -4,7 +4,7 @@ Aplikasi manajemen bimbingan belajar online untuk tiga peran (admin, tutor, sisw
 
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
 ![Flutter](https://img.shields.io/badge/Flutter-Provider-02569B?logo=flutter&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-REST%20API-4479A1?logo=mysql&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-REST%20API-4169E1?logo=postgresql&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20FCM%20%7C%20Firestore-FFCA28?logo=firebase&logoColor=black)
 
 ## Fitur
@@ -32,7 +32,7 @@ Aplikasi manajemen bimbingan belajar online untuk tiga peran (admin, tutor, sisw
 ```mermaid
 flowchart LR
   A["Aplikasi Flutter"] -->|"REST dan Firebase ID Token"| B["Laravel REST API"]
-  B --> C[("MySQL")]
+  B --> C[("PostgreSQL")]
   A --> D["Firebase Auth"]
   A --> E["Cloud Firestore"]
   B -->|"FCM dan sinkron anggota forum"| F["Firebase"]
@@ -59,7 +59,7 @@ Mobile: lihat `mobile/README.md`. Ringkasnya `flutter pub get`, `flutterfire con
 | Lapisan | Teknologi |
 |---|---|
 | Mobile | Flutter, Provider, sqflite, Firebase Auth, FCM, Cloud Firestore, Google Sign In, Google Calendar API |
-| Backend | Laravel 13, MySQL, firebase/php-jwt, dompdf |
+| Backend | Laravel 13, PostgreSQL, firebase/php-jwt, dompdf |
 | Keamanan | Verifikasi token RS256 per request, middleware role, file privat dengan unduhan bertoken, aturan Firestore berbasis keanggotaan kelas |
 
 ## Dokumentasi

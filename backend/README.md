@@ -19,13 +19,13 @@ Paket ini adalah **overlay**: kumpulan file yang ditimpa ke project Laravel baru
 
 ## Pasang (sekali saja)
 
-Prasyarat: PHP 8.3 atau lebih baru (syarat Laravel 13), Composer, MySQL, Git.
+Prasyarat: PHP 8.3 atau lebih baru (syarat Laravel 13), Composer, PostgreSQL, Git.
 
 1. Buat project baru: `composer create-project laravel/laravel backend`
 2. Ekstrak isi zip ini ke folder `backend`, pilih timpa semua file. File bawaan yang ditimpa: `bootstrap/app.php`, `routes/console.php`, `app/Http/Controllers/Controller.php`, `app/Models/User.php`, `database/seeders/DatabaseSeeder.php`, dan `database/migrations/0001_01_01_000000_create_users_table.php`.
 3. Pasang paket: `composer require firebase/php-jwt barryvdh/laravel-dompdf`
-4. Buka `.env`, hapus baris `DB_*` bawaan lalu salin isi `.env.additions` (database MySQL dan pengaturan Firebase). Isi `FIREBASE_PROJECT_ID`.
-5. Buat database kosong bernama `bimbingan_online` (phpMyAdmin atau `CREATE DATABASE bimbingan_online CHARACTER SET utf8mb4;`).
+4. Buka `.env`, hapus baris `DB_*` bawaan lalu salin isi `.env.additions` (database PostgreSQL dan pengaturan Firebase). Isi `FIREBASE_PROJECT_ID`.
+5. Buat database kosong bernama `tutoria` (di DBeaver, atau `CREATE DATABASE tutoria;` di psql).
 6. Jalankan: `php artisan migrate --seed`
 7. Jalankan server: `php artisan serve --host=0.0.0.0 --port=8000`, lalu buka `http://127.0.0.1:8000/up`.
 
@@ -95,4 +95,4 @@ Tes otomatis: `php artisan test` (isinya tes verifikasi token Firebase dan perhi
 
 Sudah diuji di lingkungan penyusun: sintaks seluruh file PHP, kecocokan 63 route dengan controller, urutan migration dan foreign key, kelengkapan import, serta 17 tes logika (verifikasi Firebase ID token dengan library php-jwt asli termasuk serangan alg none dan HS256, dan perhitungan nilai).
 
-Belum diuji karena lingkungan penyusun tidak dapat mengunduh paket Laravel: eksekusi pada Laravel dan MySQL sungguhan (query Eloquent, migrasi), pembuatan PDF, push FCM, sinkronisasi Firestore, dan `firestore.rules`. Bila ada error saat dijalankan, salin pesan errornya lengkap beserta baris yang disebut.
+Belum diuji karena lingkungan penyusun tidak dapat mengunduh paket Laravel: eksekusi pada Laravel dan PostgreSQL sungguhan (query Eloquent, migrasi), pembuatan PDF, push FCM, sinkronisasi Firestore, dan `firestore.rules`. Bila ada error saat dijalankan, salin pesan errornya lengkap beserta baris yang disebut.
